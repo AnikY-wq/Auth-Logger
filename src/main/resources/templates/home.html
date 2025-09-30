@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OAuth Logger</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .profile {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .profile-pic {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin-right: 20px;
+        }
+        .user-info {
+            flex-grow: 1;
+        }
+        .btn {
+            display: inline-block;
+            background-color: #0366d6;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 500;
+            margin: 5px;
+        }
+        .github-btn {
+            background-color: #24292e;
+        }
+        .google-btn {
+            background-color: #4285f4;
+        }
+        .auth-buttons {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .logout {
+            text-align: right;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>OAuth Logger</h1>
+        <p>Secure authentication with OAuth2 providers</p>
+    </div>
+
+    <div th:if="${name != null}">
+        <div class="profile">
+            <img th:if="${picture}" th:src="${picture}" class="profile-pic" alt="Profile Picture">
+            <div class="user-info">
+                <h2 th:text="${name}">User Name</h2>
+                <p th:if="${email}" th:text="${email}">user@example.com</p>
+            </div>
+        </div>
+        <div class="logout">
+            <a href="/logout" class="btn">Logout</a>
+        </div>
+    </div>
+
+    <div th:if="${name == null}">
+        <h2>Welcome to OAuth Logger</h2>
+        <p>Please sign in to continue:</p>
+        <div class="auth-buttons">
+            <a href="/oauth2/authorization/github" class="btn github-btn">Sign in with GitHub</a>
+            <a href="/oauth2/authorization/google" class="btn google-btn">Sign in with Google</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

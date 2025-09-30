@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: oauth-service
+  data:
+    mongodb:
+      uri: ${MONGO_DB_URI}
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_KEY}
+            client-secret: ${GOOGLE_CLIENT_SECRET}
+            scope: profile, email
+            redirect-uri: http://localhost:8080/login/oauth2/code/google
+          github:
+            client-id: ${GITHUB_CLIENT_KEY}
+            client-secret: ${GITHUB_CLIENT_SECRET}
+            scope: read:user, user:email
+            redirect-uri: http://localhost:8080/login/oauth2/code/github
+server:
+  port: 8080
+logging:
+  level:
+    org.springframework.security: DEBUG
